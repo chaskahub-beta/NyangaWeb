@@ -39,6 +39,17 @@ final class Db
         }
         $this->pdo->exec("SET time_zone = '+00:00'");
         $this->migrate();
+        $this->splitOldCategory();
+    }
+
+    /** Antes había una sola categoría «soins» (Autres soins): se reparte en las nuevas. */
+    private function splitOldCategory(): void
+    {
+        $this->pdo->exec("UPDATE services SET cat = CASE
+            WHEN id IN ('pieds','mains','visage') THEN 'rituels'
+            WHEN id = 'tresses' THEN 'coiffure'
+            ELSE 'corps' END
+            WHERE cat = 'soins'");
     }
 
     /** Crea las tablas si faltan (la primera visita tras instalar). */

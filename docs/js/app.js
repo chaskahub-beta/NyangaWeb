@@ -141,12 +141,55 @@
 
   function renderStories() {
     document.getElementById("stories").innerHTML = CFG.stories.map(function (s) {
-      var act = s.target ? 'data-action="scroll-to" data-target="' + s.target + '"' : 'data-action="story" data-cat="' + s.cat + '"';
+      var act = 'data-action="story" data-cat="' + s.cat + '"';
       return '<button class="story" ' + act + '>' +
         '<span class="story-ring"><img src="' + s.img + '" width="220" height="220" alt="" loading="lazy"></span>' +
         '<span>' + esc(L(s)) + '</span></button>';
     }).join("");
   }
+
+  function renderGallery() {
+    var el = document.getElementById("inst-gallery");
+    if (!el || !CFG.gallery) return;
+    el.innerHTML = CFG.gallery.map(function (g, i) {
+      return '<button class="inst-photo" data-action="lightbox" data-index="' + i + '" aria-label="' + esc(L(g)) + '">' +
+        '<img src="' + g.img + '" width="800" height="1000" alt="' + esc(L(g)) + '"' + (i > 2 ? ' loading="lazy"' : '') + '></button>';
+    }).join("");
+  }
+
+  function renderReviews() {
+    var el = document.getElementById("reviews");
+    if (!el || !CFG.reviews) return;
+    var g = CFG.google;
+    document.getElementById("reviews-link").href = g.url;
+    document.getElementById("reviews-score").innerHTML =
+      '<span class="score">' + esc(g.rating) + '</span><span class="stars" aria-hidden="true">★★★★★</span>' +
+      '<span class="fine">' + esc(t("home.reviewsScore").replace("{n}", g.count)) + '</span>';
+    el.innerHTML = CFG.reviews.map(function (r) {
+      return '<figure class="review"><span class="stars" aria-label="5/5">★★★★★</span>' +
+        '<blockquote>' + esc(r.text) + '</blockquote>' +
+        '<figcaption>' + esc(r.name) + ' · Google</figcaption></figure>';
+    }).join("");
+  }
+
+  var lbIndex = 0;
+  function showLightbox(i) {
+    var n = CFG.gallery.length;
+    lbIndex = (i + n) % n;
+    var g = CFG.gallery[lbIndex];
+    var img = document.getElementById("lightbox-img");
+    img.src = g.img;
+    img.alt = L(g);
+    document.getElementById("lightbox-cap").textContent = L(g);
+    document.getElementById("lightbox").hidden = false;
+  }
+  function closeLightbox() { document.getElementById("lightbox").hidden = true; }
+  document.addEventListener("keydown", function (e) {
+    if (document.getElementById("lightbox").hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+    if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+  });
 
   function renderFeatured() {
     var el = document.getElementById("featured");
@@ -167,7 +210,7 @@
     if (!CATALOG) return;
     var items = [{ id: "all", label: t("services.all") }].concat(CATALOG.categories.map(function (c) {
       return { id: c.id, label: L(c.name) };
-    }));
+    })).concat([{ id: "perruques", label: t("wigs.chip") }]);
     document.getElementById("chips").innerHTML = items.map(function (c) {
       return '<button class="chip" role="tab" data-action="filter" data-cat="' + c.id + '" aria-selected="' + (filter === c.id) + '">' + esc(c.label) + '</button>';
     }).join("");
@@ -190,10 +233,16 @@
     CATALOG.categories.forEach(function (c) {
       if (filter !== "all" && filter !== c.id) return;
       var list = CATALOG.services.filter(function (s) { return s.cat === c.id; });
+      if (!list.length) return;
       if (filter === "all") html += '<h2 class="service-group-title">' + esc(L(c.name)) + '</h2>';
       html += list.map(serviceCard).join("");
     });
     el.innerHTML = html;
+    el.hidden = !html;
+    // Perruques: sur devis, sans réservation; seulement dans « Tous » et dans son filtre
+    var wigs = document.getElementById("perruques");
+    wigs.hidden = filter !== "all" && filter !== "perruques";
+    wigs.querySelector(".service-group-title").hidden = filter !== "all";
   }
 
   function applyI18n() {
@@ -215,6 +264,8 @@
     });
     if (CATALOG) document.getElementById("stat-count").textContent = CATALOG.services.length;
     renderStories();
+    renderGallery();
+    renderReviews();
     renderFeatured();
     renderChips();
     renderServices();
@@ -1049,6 +1100,7 @@
 
   document.addEventListener("click", function (e) {
     if (sheet.contains(e.target)) return;
+    if (e.target.id === "lightbox") { closeLightbox(); return; }
 
     var tab = e.target.closest("[data-view]");
     if (tab) { showView(tab.dataset.view); return; }
@@ -1064,6 +1116,12 @@
       openBooking({ mode: el.dataset.mode, service: el.dataset.service });
     } else if (a === "open-redeem") {
       openRedeem("");
+    } else if (a === "lightbox") {
+      showLightbox(Number(el.dataset.index));
+    } else if (a === "lightbox-step") {
+      showLightbox(lbIndex + Number(el.dataset.step));
+    } else if (a === "lightbox-close") {
+      closeLightbox();
     } else if (a === "scroll-to") {
       showView("accueil");
       var target = document.getElementById(el.dataset.target);

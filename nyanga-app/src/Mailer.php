@@ -126,12 +126,15 @@ final class Mailer
     ];
 
     // Paleta de la carte cadeau
-    private const CHOCO = '#3E1A12';
-    private const CREAM = '#F6EFE6';
-    private const PAPER = '#FBF7F2';
-    private const GOLD = '#C9A24A';
-    private const GOLD_SOFT = '#E3C98D';
-    private const INK_SOFT = '#6B4A3F';
+    private const CARAMEL = '#C3986B';
+    private const CHOCO = '#5A3210';
+    private const BROWN = '#673C0F';
+    private const INK = '#3E2306';
+    private const BRONZE = '#8D5B1C';
+    private const CREAM = '#F7EEE2';
+    private const PAPER = '#FCF7EF';
+    private const GOLD = '#D8A532';
+    private const INK_SOFT = '#7C5124';
 
     private array $config;
 
@@ -187,24 +190,24 @@ final class Mailer
         $phone = (string) ($this->config['business_phone'] ?? '');
         if ($phone !== '') {
             $tel = '+33' . substr(preg_replace('/\D/', '', $phone), 1);
-            $address .= ' · <a href="tel:' . self::esc($tel) . '" style="color:' . self::CREAM . ';text-decoration:none">' . self::esc($phone) . '</a>';
+            $address .= ' · <a href="tel:' . self::esc($tel) . '" style="color:' . self::INK . ';text-decoration:none">' . self::esc($phone) . '</a>';
         }
         $strips = '';
         foreach (['strip-1.jpg', 'strip-2.jpg', 'strip-3.jpg'] as $i => $s) {
             $strips .= '<td width="48" style="padding-left:' . ($i ? 6 : 0) . 'px"><img src="' . $this->img($s) . '" width="48" height="280" alt="" style="display:block;border:0;width:48px;height:280px;border-radius:2px"></td>';
         }
-        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . self::CHOCO . ';border-radius:14px">
+        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . self::CARAMEL . ';border-radius:14px;border:1px solid ' . self::BRONZE . '">
 <tr>
 <td valign="top" style="padding:26px 20px 22px 26px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-    <td valign="middle" style="font-family:\'Cormorant Garamond\',Georgia,\'Times New Roman\',serif;font-size:34px;line-height:1;letter-spacing:1px;color:' . self::CREAM . '">' . $titleHtml . '</td>
-    <td valign="middle" align="right" style="padding-left:10px"><img src="' . $this->img('logo-cream.png') . '" width="150" alt="Nyanga Beauty &amp; Spa" style="display:block;border:0;width:150px;max-width:100%;height:auto"></td>
+    <td valign="middle" style="font-family:\'Cormorant Garamond\',Georgia,\'Times New Roman\',serif;font-size:34px;line-height:1;letter-spacing:2px;color:' . self::BROWN . '">' . $titleHtml . '</td>
+    <td valign="middle" align="right" style="padding-left:10px"><img src="' . $this->img('logo-brown.png') . '" width="150" alt="Nyanga Beauty &amp; Spa" style="display:block;border:0;width:150px;max-width:100%;height:auto"></td>
   </tr></table>
-  <p style="margin:18px 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;color:' . self::CREAM . '">' . $intro . '</p>
+  <p style="margin:18px 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;color:' . self::INK . '">' . $intro . '</p>
   ' . $pills . '
-  <p style="margin:12px 0 10px 4px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:' . self::GOLD_SOFT . '">' . $note . '</p>
-  <div style="border-top:2px dotted ' . self::GOLD . ';margin:0 0 12px;font-size:0;line-height:0">&nbsp;</div>
-  <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:13px;line-height:1.4;color:' . self::CREAM . '">' . $address . '</p>
+  <p style="margin:12px 0 10px 4px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:' . self::CHOCO . '">' . $note . '</p>
+  <div style="border-top:2px dotted ' . self::BRONZE . ';margin:0 0 12px;font-size:0;line-height:0">&nbsp;</div>
+  <p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:13px;line-height:1.4;color:' . self::INK . '">' . $address . '</p>
 </td>
 <td class="strips" valign="top" width="156" style="padding:14px 14px 14px 0">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>' . $strips . '</tr></table>
@@ -218,9 +221,9 @@ final class Mailer
 <meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <style>@media (max-width:520px){.strips{display:none!important}}</style></head>
-<body style="margin:0;padding:0;background:#EFE6DA">
+<body style="margin:0;padding:0;background:#EFE1CD">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">' . self::esc($preheader) . '</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EFE6DA"><tr><td align="center" style="padding:24px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EFE1CD"><tr><td align="center" style="padding:24px 10px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
 <tr><td>' . $inner . '</td></tr>
 </table></td></tr></table></body></html>';
@@ -229,13 +232,13 @@ final class Mailer
     /** Bloque claro bajo la tarjeta (saludo, detalles, botones). */
     private static function panel(string $html): string
     {
-        return '<div style="background:' . self::PAPER . ';border:1px solid #E3D3BF;border-radius:14px;margin-top:14px;padding:22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#2E140E">' . $html . '</div>';
+        return '<div style="background:' . self::PAPER . ';border:1px solid #E3CBA8;border-radius:14px;margin-top:14px;padding:22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:' . self::INK . '">' . $html . '</div>';
     }
 
     private static function row(string $label, string $value, bool $strong = false): string
     {
         $w = $strong ? 'font-weight:bold;' : '';
-        return '<tr><td style="padding:7px 0;border-bottom:1px solid #EADBC8;color:' . self::INK_SOFT . ';' . $w . '">' . $label . '</td><td style="padding:7px 0;border-bottom:1px solid #EADBC8;text-align:right;' . $w . '">' . $value . '</td></tr>';
+        return '<tr><td style="padding:7px 0;border-bottom:1px solid #EBDCC6;color:' . self::INK_SOFT . ';' . $w . '">' . $label . '</td><td style="padding:7px 0;border-bottom:1px solid #EBDCC6;text-align:right;' . $w . '">' . $value . '</td></tr>';
     }
 
     private static function detailsTable(array $b, string $lang): string
@@ -293,7 +296,7 @@ final class Mailer
     {
         $t = self::T[$lang];
         $text = rawurlencode($t['waText']);
-        return '<div style="margin:18px 0 6px;padding:14px 16px;border-radius:12px;background:#EEF3EA;border:1px solid #D5E0CC">
+        return '<div style="margin:18px 0 6px;padding:14px 16px;border-radius:12px;background:#EFF2EA;border:1px solid #D6DECB">
 <div style="font-size:14px;margin-bottom:6px">' . $t['help'] . '</div>
 ' . self::btn($this->whatsappUrl() . '?text=' . $text, $t['helpBtn']) . '
 <div style="font-size:12px;color:' . self::INK_SOFT . ';margin-top:6px">' . $t['refundPolicy'] . '</div></div>';
@@ -342,7 +345,7 @@ final class Mailer
         return '<div style="margin:20px 0 4px;padding:16px;border:1px dashed ' . self::GOLD . ';border-radius:12px;background:#FFFDF9">
 <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:' . self::INK_SOFT . ';margin-bottom:6px">' . self::esc(sprintf($t['shareTitle'], $b['gift_name'])) . '</div>
 <p style="margin:0 0 8px;font-size:13px;color:' . self::INK_SOFT . '">' . $t['shareIntro'] . '</p>
-<div style="white-space:pre-line;font-size:14px;line-height:1.5;background:#fff;border-radius:8px;padding:12px;border:1px solid #EADBC8">' . self::esc($text) . '</div>
+<div style="white-space:pre-line;font-size:14px;line-height:1.5;background:#fff;border-radius:8px;padding:12px;border:1px solid #EBDCC6">' . self::esc($text) . '</div>
 <div style="margin-top:10px">' . self::btn('https://wa.me/?text=' . $enc, $t['shareWhatsapp']) . self::btn('sms:?&body=' . $enc, $t['shareSms']) . self::btn($mail, $t['shareEmail']) . '</div>
 </div>';
     }
@@ -474,7 +477,7 @@ final class Mailer
         $paid = self::paidFull($b) ? 'Payé en totalité en ligne' : 'Acompte de 20 % payé en ligne';
         $card = $this->card($title, $intro, $pills, self::esc($paid));
         $attention = (int) $b['needs_attention']
-            ? '<p style="margin-top:0;color:#A8553C"><b>À vérifier :</b> le paiement est arrivé après l\'expiration de la réservation et le créneau était peut-être déjà pris.</p>'
+            ? '<p style="margin-top:0;color:#A64B2A"><b>À vérifier :</b> le paiement est arrivé après l\'expiration de la réservation et le créneau était peut-être déjà pris.</p>'
             : '';
         $contact = '<p style="margin-top:0"><b>Cliente :</b> ' . self::esc($b['client_name']) . '<br>' . self::esc($b['client_email']) . ' · ' . self::esc($b['client_phone']) . '</p>'
             . ($gift ? '<p><b>Bénéficiaire :</b> ' . self::esc($b['gift_name']) . ', ' . self::esc($b['gift_age']) . ' ans · ' . self::esc($b['gift_email'])

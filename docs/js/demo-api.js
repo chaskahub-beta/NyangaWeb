@@ -17,10 +17,24 @@ var CATALOG_DATA = {
       }
     },
     {
-      "id": "soins",
+      "id": "corps",
       "name": {
-        "fr": "Autres soins",
-        "en": "Other treatments"
+        "fr": "Hammam & silhouette",
+        "en": "Hammam & body"
+      }
+    },
+    {
+      "id": "rituels",
+      "name": {
+        "fr": "Rituels beauté",
+        "en": "Beauty rituals"
+      }
+    },
+    {
+      "id": "coiffure",
+      "name": {
+        "fr": "Coiffure",
+        "en": "Hair"
       }
     }
   ],
@@ -167,7 +181,7 @@ var CATALOG_DATA = {
     },
     {
       "id": "hammam",
-      "cat": "soins",
+      "cat": "corps",
       "price": 70,
       "duration": 60,
       "slotMinutes": 60,
@@ -182,7 +196,7 @@ var CATALOG_DATA = {
     },
     {
       "id": "minceur",
-      "cat": "soins",
+      "cat": "corps",
       "price": 0,
       "duration": null,
       "slotMinutes": 60,
@@ -202,7 +216,7 @@ var CATALOG_DATA = {
     },
     {
       "id": "pieds",
-      "cat": "soins",
+      "cat": "rituels",
       "price": 60,
       "duration": null,
       "slotMinutes": 60,
@@ -217,7 +231,7 @@ var CATALOG_DATA = {
     },
     {
       "id": "mains",
-      "cat": "soins",
+      "cat": "rituels",
       "price": 50,
       "duration": null,
       "slotMinutes": 60,
@@ -232,7 +246,7 @@ var CATALOG_DATA = {
     },
     {
       "id": "visage",
-      "cat": "soins",
+      "cat": "rituels",
       "price": 60,
       "duration": null,
       "slotMinutes": 45,
@@ -248,7 +262,7 @@ var CATALOG_DATA = {
     },
     {
       "id": "tresses",
-      "cat": "soins",
+      "cat": "coiffure",
       "price": 30,
       "duration": null,
       "slotMinutes": 60,
@@ -687,8 +701,13 @@ window.__NYANGA_MODULES.ics = module.exports;
   function settings() { return state.settings || CONFIG.settings; }
 
   /** Soins en formato del panel: los editados, o los de catalog.json */
+  var OLD_CAT = { pieds: "rituels", mains: "rituels", visage: "rituels", tresses: "coiffure" };
   function adminServices() {
-    if (state.services) return state.services;
+    if (state.services) {
+      // Antes había una sola categoría «soins»: se reparte en las nuevas
+      state.services.forEach(function (s) { if (s.cat === "soins") s.cat = OLD_CAT[s.id] || "corps"; });
+      return state.services;
+    }
     return CATALOG_DATA.services.map(function (s, i) {
       return {
         id: s.id, cat: s.cat, sort_order: i * 10, price: s.price, price_from: !!s.priceFrom,

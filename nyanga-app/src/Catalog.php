@@ -21,7 +21,7 @@ final class Catalog
         self::$cache = null;
     }
 
-    /** Categorías fijas: massages, headspa, soins */
+    /** Categorías fijas: massages, headspa, corps, rituels, coiffure */
     public static function categories(): array
     {
         $json = json_decode((string) file_get_contents(NYANGA_APP . '/catalog.json'), true, 32, JSON_THROW_ON_ERROR);

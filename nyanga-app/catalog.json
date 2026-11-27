@@ -15,10 +15,24 @@
       }
     },
     {
-      "id": "soins",
+      "id": "corps",
       "name": {
-        "fr": "Autres soins",
-        "en": "Other treatments"
+        "fr": "Hammam & silhouette",
+        "en": "Hammam & body"
+      }
+    },
+    {
+      "id": "rituels",
+      "name": {
+        "fr": "Rituels beauté",
+        "en": "Beauty rituals"
+      }
+    },
+    {
+      "id": "coiffure",
+      "name": {
+        "fr": "Coiffure",
+        "en": "Hair"
       }
     }
   ],
@@ -165,7 +179,7 @@
     },
     {
       "id": "hammam",
-      "cat": "soins",
+      "cat": "corps",
       "price": 70,
       "duration": 60,
       "slotMinutes": 60,
@@ -180,7 +194,7 @@
     },
     {
       "id": "minceur",
-      "cat": "soins",
+      "cat": "corps",
       "price": 0,
       "duration": null,
       "slotMinutes": 60,
@@ -200,7 +214,7 @@
     },
     {
       "id": "pieds",
-      "cat": "soins",
+      "cat": "rituels",
       "price": 60,
       "duration": null,
       "slotMinutes": 60,
@@ -215,7 +229,7 @@
     },
     {
       "id": "mains",
-      "cat": "soins",
+      "cat": "rituels",
       "price": 50,
       "duration": null,
       "slotMinutes": 60,
@@ -230,7 +244,7 @@
     },
     {
       "id": "visage",
-      "cat": "soins",
+      "cat": "rituels",
       "price": 60,
       "duration": null,
       "slotMinutes": 45,
@@ -246,7 +260,7 @@
     },
     {
       "id": "tresses",
-      "cat": "soins",
+      "cat": "coiffure",
       "price": 30,
       "duration": null,
       "slotMinutes": 60,

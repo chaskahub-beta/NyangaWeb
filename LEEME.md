@@ -61,6 +61,11 @@ La primera vez, los soins se copian de `nyanga-app/catalog.json` a la base de da
 - **Carte cadeau:** se paga al 100 % y vale 1 año. El beneficiario recibe un correo con un enlace (`/?cadeau=CÓDIGO`). Ahí confirma su nombre y el código y elige día y hora; se le envía la confirmación a él y a la empresa. En el panel, *Cartes cadeau → À planifier* lista las tarjetas aún sin fecha, con su enlace para copiar. Desde la ficha se puede **liberar la fecha** para que el beneficiario elija otra.
 - **Reembolsos:** solo hasta 48 h antes y solo por WhatsApp. En la ficha de la reserva, **Rembourser** registra el importe y libera el horario. El dinero se devuelve desde la cuenta SumUp de la empresa.
 
+### Galería y avis clientes (inicio)
+
+- **Galerie de l'institut**: fotos `public_html/img/inst-1.webp` … `inst-9.webp`, listadas con su texto FR/EN en `public_html/js/data.js` (`gallery`).
+- **Avis clientes**: copiados a mano de la ficha Google en `data.js` (`reviews`, y `google` con la nota, el número de avis y el enlace). Para añadir uno nuevo, se copia ahí.
+
 ### Foto de la entrada
 
 Guardar la foto como `public_html/img/acces.webp`: aparece sola en Contact, encima del mapa.
