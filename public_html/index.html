@@ -14,13 +14,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261127a">
+  <link rel="stylesheet" href="css/styles.css?v=20261201m">
   <link rel="stylesheet" href="css/motion.css?v=20261201k">
   <script>
     /* Entrada con el logo: una vez por visita y solo si el movimiento está permitido
        (?motion=on la muestra siempre, para revisarla). */
     (function (d, w) {
       var force = /[?&]motion=on(&|$)/.test(w.location.search);
+      if (force) d.documentElement.classList.add("force-motion");
       if (!force && w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (!/^(accueil)?$/.test(w.location.hash.replace("#", "")) || /cadeau=|reservation=/.test(w.location.search)) return;
       try { if (!force && w.sessionStorage.getItem("nyIntro")) return; w.sessionStorage.setItem("nyIntro", "1"); } catch (e) { /* privado */ }
@@ -31,21 +32,17 @@
 </head>
 <body>
 
-  <!-- Textura de fondo: cuerdas finas con movimiento muy lento -->
+  <!-- Fondo: ondas de mar muy difuminadas que se mueven despacio -->
   <div class="texture" aria-hidden="true">
-    <svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice">
-      <g class="cord cord-a">
-        <path d="M-40 120 C 80 60, 160 220, 260 150 S 420 80, 460 170" />
-        <path class="twist" d="M-40 120 C 80 60, 160 220, 260 150 S 420 80, 460 170" />
-      </g>
-      <g class="cord cord-b">
-        <path d="M-40 470 C 60 400, 180 560, 280 480 S 400 420, 460 500" />
-        <path class="twist" d="M-40 470 C 60 400, 180 560, 280 480 S 400 420, 460 500" />
-      </g>
-      <g class="cord cord-c">
-        <path d="M-40 780 C 100 720, 200 860, 300 790 S 420 740, 460 810" />
-        <path class="twist" d="M-40 780 C 100 720, 200 860, 300 790 S 420 740, 460 810" />
-      </g>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="wave" style="--d:62s;--dl:0s"><path d="M0 110 C130 81 230 81 360 110 C490 139 590 139 720 110 C850 81 950 81 1080 110 C1210 139 1310 139 1440 110 C1570 81 1670 81 1800 110 C1930 139 2030 139 2160 110 C2290 81 2390 81 2520 110 C2650 139 2750 139 2880 110" stroke="var(--caramel)" stroke-width="10" opacity="0.3"/></g>
+      <g class="wave" style="--d:74s;--dl:-20s"><path d="M0 210 C130 170 230 170 360 210 C490 250 590 250 720 210 C850 170 950 170 1080 210 C1210 250 1310 250 1440 210 C1570 170 1670 170 1800 210 C1930 250 2030 250 2160 210 C2290 170 2390 170 2520 210 C2650 250 2750 250 2880 210" stroke="var(--sage)" stroke-width="7" opacity="0.26"/></g>
+      <g class="wave" style="--d:56s;--dl:-8s"><path d="M0 320 C130 296 230 296 360 320 C490 344 590 344 720 320 C850 296 950 296 1080 320 C1210 344 1310 344 1440 320 C1570 296 1670 296 1800 320 C1930 344 2030 344 2160 320 C2290 296 2390 296 2520 320 C2650 344 2750 344 2880 320" stroke="var(--mist)" stroke-width="12" opacity="0.3"/></g>
+      <g class="wave" style="--d:80s;--dl:-35s"><path d="M0 430 C130 385 230 385 360 430 C490 475 590 475 720 430 C850 385 950 385 1080 430 C1210 475 1310 475 1440 430 C1570 385 1670 385 1800 430 C1930 475 2030 475 2160 430 C2290 385 2390 385 2520 430 C2650 475 2750 475 2880 430" stroke="var(--caramel-deep)" stroke-width="6" opacity="0.2"/></g>
+      <g class="wave" style="--d:66s;--dl:-12s"><path d="M0 540 C130 508 230 508 360 540 C490 572 590 572 720 540 C850 508 950 508 1080 540 C1210 572 1310 572 1440 540 C1570 508 1670 508 1800 540 C1930 572 2030 572 2160 540 C2290 508 2390 508 2520 540 C2650 572 2750 572 2880 540" stroke="var(--sage)" stroke-width="11" opacity="0.24"/></g>
+      <g class="wave" style="--d:70s;--dl:-44s"><path d="M0 650 C130 613 230 613 360 650 C490 687 590 687 720 650 C850 613 950 613 1080 650 C1210 687 1310 687 1440 650 C1570 613 1670 613 1800 650 C1930 687 2030 687 2160 650 C2290 613 2390 613 2520 650 C2650 687 2750 687 2880 650" stroke="var(--mist)" stroke-width="8" opacity="0.28"/></g>
+      <g class="wave" style="--d:60s;--dl:-28s"><path d="M0 760 C130 733 230 733 360 760 C490 787 590 787 720 760 C850 733 950 733 1080 760 C1210 787 1310 787 1440 760 C1570 733 1670 733 1800 760 C1930 787 2030 787 2160 760 C2290 733 2390 733 2520 760 C2650 787 2750 787 2880 760" stroke="var(--caramel)" stroke-width="12" opacity="0.26"/></g>
+      <g class="wave" style="--d:84s;--dl:-50s"><path d="M0 860 C130 817 230 817 360 860 C490 903 590 903 720 860 C850 817 950 817 1080 860 C1210 903 1310 903 1440 860 C1570 817 1670 817 1800 860 C1930 903 2030 903 2160 860 C2290 817 2390 817 2520 860 C2650 903 2750 903 2880 860" stroke="var(--sage)" stroke-width="7" opacity="0.2"/></g>
     </svg>
   </div>
 
@@ -323,7 +320,7 @@
 
   <script src="js/data.js?v=20261127a"></script>
   <script src="js/i18n.js?v=20261127a"></script>
-  <script src="js/app.js?v=20261127a"></script>
+  <script src="js/app.js?v=20261201n"></script>
   <!-- Entrada con el logo -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="js/motion.js?v=20261201k" defer></script>

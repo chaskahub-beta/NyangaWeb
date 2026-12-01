@@ -113,37 +113,32 @@ a { color: inherit; }
 .texture svg {
   width: 100%;
   height: 100%;
+  filter: blur(7px);                 /* muy difuminadas, al fondo */
 }
 
-.cord path {
+.wave path {
   fill: none;
-  stroke: var(--copper);
-  stroke-width: 1;
-  opacity: .28;
-}
-
-.cord path.twist {
-  stroke: var(--gold);
-  stroke-width: 2.2;
-  stroke-dasharray: 1.5 7;
   stroke-linecap: round;
-  opacity: .35;
 }
 
-.cord-b path { stroke: var(--sage); }
-.cord-b path.twist { stroke: var(--sage-deep); opacity: .22; }
-
+/* Cada onda se desliza un periodo completo (720) y vuelve sin salto; además sube y baja un poco */
+.wave { animation: wave-move var(--d) linear infinite; animation-delay: var(--dl); }
+.wave path { animation: wave-bob calc(var(--d) / 4) ease-in-out infinite alternate; animation-delay: var(--dl); }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force-motion) .wave,
+  html:not(.force-motion) .wave path { animation: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .cord { animation: drift 34s ease-in-out infinite alternate; transform-origin: center; }
-  .cord-b { animation-duration: 42s; animation-delay: -8s; }
-  .cord-c { animation-duration: 38s; animation-delay: -16s; }
-  .cord path.twist,
   .hero-cords .twist { animation: flow 40s linear infinite; }
 }
 
-@keyframes drift {
-  from { transform: translate3d(-10px, 0, 0) rotate(-1deg); }
-  to   { transform: translate3d(12px, 14px, 0) rotate(1.2deg); }
+@keyframes wave-move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-720px); }
+}
+@keyframes wave-bob {
+  from { transform: translateY(-10px); }
+  to   { transform: translateY(12px); }
 }
 
 @keyframes flow {
@@ -469,7 +464,7 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .view { animation: rise .45s ease both; }
+  /* (las vistas se animan desde showView en app.js) */
 }
 
 @keyframes rise {
@@ -1006,12 +1001,14 @@ a.contact-value:hover { text-decoration: underline; }
   box-shadow: 0 -20px 50px -20px rgba(62, 35, 6, .5);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .sheet:not([hidden]) { animation: sheet-in .38s cubic-bezier(.2, .8, .2, 1) both; }
+.sheet:not([hidden]) { animation: sheet-in .55s cubic-bezier(.22, .8, .24, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force-motion) .sheet:not([hidden]) { animation: fade-in .4s ease both; }
 }
+@keyframes fade-in { from { opacity: 0; } }
 
 @keyframes sheet-in {
-  from { transform: translateY(40px); opacity: .3; }
+  from { transform: translateY(70px); opacity: 0; }
   to   { transform: none; opacity: 1; }
 }
 
@@ -1709,8 +1706,9 @@ a.contact-value:hover { text-decoration: underline; }
 
   .sheet-grip { display: none; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .sheet:not([hidden]) { animation: modal-in .32s ease both; }
+  .sheet:not([hidden]) { animation: modal-in .5s cubic-bezier(.22, .8, .24, 1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    html:not(.force-motion) .sheet:not([hidden]) { animation: fade-in .4s ease both; }
   }
 }
 

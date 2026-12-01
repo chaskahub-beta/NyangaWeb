@@ -120,19 +120,51 @@
 
   var VIEWS = ["accueil", "apropos", "soins", "contact"];
 
+  /* Movimiento: con "reducir movimiento" solo fundidos (sin desplazamientos); ?motion=on fuerza el completo */
+  var softMotion = function () {
+    return !/[?&]motion=on(&|$)/.test(location.search) &&
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+  var EASE = "cubic-bezier(.22, .8, .24, 1)";
+  var viewToken = 0;
+
   function showView(name) {
     if (VIEWS.indexOf(name) === -1) name = "accueil";
-    VIEWS.forEach(function (v) {
-      document.getElementById("view-" + v).hidden = v !== name;
-    });
+    var next = document.getElementById("view-" + name);
+    var current = VIEWS.map(function (v) { return document.getElementById("view-" + v); })
+      .filter(function (el) { return !el.hidden && el !== next; })[0];
+    var token = ++viewToken;
+
     document.querySelectorAll(".tab[data-view]").forEach(function (b) {
       if (b.dataset.view === name) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
     });
-    window.scrollTo(0, 0);
     if (location.hash !== "#" + name) {
       try { history.replaceState(null, "", location.pathname + location.search + "#" + name); } catch (e) { /* ignore */ }
     }
+
+    function swap() {
+      if (token !== viewToken) return;                // otro clic más reciente manda
+      VIEWS.forEach(function (v) { document.getElementById("view-" + v).hidden = v !== name; });
+      window.scrollTo(0, 0);
+      if (current && next.animate) {
+        next.animate(softMotion()
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+          { duration: 520, easing: EASE });
+      }
+    }
+
+    // Primera carga o misma vista: sin transición. Si no, la vista actual se desvanece primero.
+    if (!current || !current.animate) { swap(); return; }
+    var out = current.animate(softMotion()
+      ? [{ opacity: 1 }, { opacity: 0 }]
+      : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }],
+      { duration: 200, easing: "ease-in", fill: "forwards" });
+    var done = false;
+    var finish = function () { if (done) return; done = true; swap(); out.cancel(); };
+    out.onfinish = finish;
+    setTimeout(finish, 320);                          // por si el navegador no avisa del final
   }
 
   /* ---------- Contenido dinámico ---------- */
@@ -390,9 +422,12 @@
     renderBooking();
   }
 
+  var closing = null;
   function showSheet() {
+    if (closing) { closing.forEach(function (a) { a.cancel(); }); closing = null; }
     sheet.hidden = false;
     backdrop.hidden = false;
+    if (backdrop.animate) backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
     document.body.classList.add("sheet-open");
     sheetTitle.setAttribute("tabindex", "-1");
     sheetTitle.focus({ preventScroll: true });
@@ -400,8 +435,26 @@
 
   function closeBooking() {
     clearTimeout(pollTimer);
-    sheet.hidden = true;
-    backdrop.hidden = true;
+    // La hoja baja y el fondo se aclara antes de ocultarse
+    if (sheet.animate && !sheet.hidden) {
+      var desk = window.matchMedia("(min-width: 900px)").matches;
+      var from = desk ? "translate(-50%, -50%)" : "none";
+      var to = desk ? "translate(-50%, -46%)" : "translateY(60px)";
+      var a1 = sheet.animate(softMotion() ? [{ opacity: 1 }, { opacity: 0 }]
+        : [{ opacity: 1, transform: from }, { opacity: 0, transform: to }], { duration: 260, easing: "ease-in", fill: "forwards" });
+      var a2 = backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" });
+      closing = [a1, a2];
+      var hide = function () {
+        if (!closing || closing[0] !== a1) return;
+        sheet.hidden = true; backdrop.hidden = true;
+        a1.cancel(); a2.cancel(); closing = null;
+      };
+      a1.onfinish = hide;
+      setTimeout(hide, 380);                          // por si el navegador no avisa del final
+    } else {
+      sheet.hidden = true;
+      backdrop.hidden = true;
+    }
     document.body.classList.remove("sheet-open");
     if (B && (B.result || B.flow === "redeem")) {
       // Quita ?reservation=… de la dirección
