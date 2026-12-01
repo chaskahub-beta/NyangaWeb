@@ -17,6 +17,19 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="css/styles.css?v=20261127a">
   <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/motion.css?v=20261201k">
+  <script>
+    /* Entrada con el logo: una vez por visita y solo si el movimiento está permitido
+       (?motion=on la muestra siempre, para revisarla). */
+    (function (d, w) {
+      var force = /[?&]motion=on(&|$)/.test(w.location.search);
+      if (!force && w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!/^(accueil)?$/.test(w.location.hash.replace("#", "")) || /cadeau=|reservation=/.test(w.location.search)) return;
+      try { if (!force && w.sessionStorage.getItem("nyIntro")) return; w.sessionStorage.setItem("nyIntro", "1"); } catch (e) { /* privado */ }
+      d.documentElement.classList.add("intro-pending");
+      w.__nyIntroTimer = w.setTimeout(function () { d.documentElement.classList.remove("intro-pending"); }, 5000); // por si GSAP no carga
+    })(document, window);
+  </script>
 </head>
 <body>
 
@@ -36,6 +49,15 @@
         <path class="twist" d="M-40 780 C 100 720, 200 860, 300 790 S 420 740, 460 810" />
       </g>
     </svg>
+  </div>
+
+  <!-- Entrada: el logo grande que luego se coloca arriba -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <div class="intro-logo">
+      <img src="img/logo-word-brown.png" width="520" height="150" alt="">
+      <span class="intro-sub">beauty &amp; spa</span>
+    </div>
   </div>
 
   <div class="shell">
@@ -306,5 +328,8 @@
   <script src="js/data.js?v=20261127a"></script>
   <script src="js/i18n.js?v=20261127a"></script>
   <script src="js/app.js?v=20261127a"></script>
+  <!-- Entrada con el logo -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="js/motion.js?v=20261201k" defer></script>
 </body>
 </html>

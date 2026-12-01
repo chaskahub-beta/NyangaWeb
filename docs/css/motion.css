@@ -1,0 +1,37 @@
+/* Entrada de la página de inicio: NYANGA grande que luego se coloca arriba (ver js/motion.js).
+   Solo se activa con html.intro-pending; sin JS o con "reducir movimiento" no aparece. */
+
+.intro { display: none; }
+.intro-pending .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-pending body { overflow: hidden; }
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 50% at 50% 45%, rgba(195, 152, 107, .22), transparent 70%),
+    var(--cream);
+}
+
+.intro-logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.intro-logo img { width: min(74vw, 440px); height: auto; }
+.intro-sub {
+  font-size: .78rem;
+  letter-spacing: .6em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-left: .6em;               /* compensa el letter-spacing */
+}
